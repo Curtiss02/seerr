@@ -42,6 +42,13 @@ const messages = defineMessages('components.Selector', {
   ended: 'Ended',
   canceled: 'Canceled',
   pilot: 'Pilot',
+  searchReleaseType: 'Select release type...',
+  premiere: 'Premiere',
+  theatricalLimited: 'Theatrical (Limited)',
+  theatrical: 'Theatrical',
+  digital: 'Digital',
+  physical: 'Physical',
+  tvBroadcast: 'TV Broadcast',
 });
 
 type SingleVal = {
@@ -279,6 +286,77 @@ export const StatusSelector = ({
       isDisabled={isDisabled}
       loadOptions={loadStatusOptions}
       placeholder={intl.formatMessage(messages.searchStatus)}
+      onChange={(value) => {
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        onChange(value as any);
+      }}
+    />
+  );
+};
+
+export const ReleaseTypeSelector = ({
+  isMulti,
+  isDisabled,
+  defaultValue,
+  onChange,
+}: BaseSelectorMultiProps | BaseSelectorSingleProps) => {
+  const intl = useIntl();
+  const [defaultDataValue, setDefaultDataValue] = useState<
+    { label: string; value: number }[] | null
+  >(null);
+
+  const options = useMemo(
+    () => [
+      { name: intl.formatMessage(messages.premiere), id: 1 },
+      { name: intl.formatMessage(messages.theatricalLimited), id: 2 },
+      { name: intl.formatMessage(messages.theatrical), id: 3 },
+      { name: intl.formatMessage(messages.digital), id: 4 },
+      { name: intl.formatMessage(messages.physical), id: 5 },
+      { name: intl.formatMessage(messages.tvBroadcast), id: 6 },
+    ],
+    [intl]
+  );
+
+  useEffect(() => {
+    const loadDefaultReleaseType = async (): Promise<void> => {
+      if (!defaultValue) {
+        return;
+      }
+      const types = defaultValue.split('|');
+
+      const releaseTypeData = options
+        .filter((opt) => types.find((t) => Number(t) === opt.id))
+        .map((o) => ({
+          label: o.name,
+          value: o.id,
+        }));
+
+      setDefaultDataValue(releaseTypeData);
+    };
+
+    loadDefaultReleaseType();
+  }, [defaultValue, options]);
+
+  const loadReleaseTypeOptions = async () => {
+    return options
+      .map((result) => ({
+        label: result.name,
+        value: result.id,
+      }))
+      .filter(({ label }) => label.toLowerCase());
+  };
+
+  return (
+    <AsyncSelect
+      key={`release-type-select-${defaultDataValue}`}
+      className="react-select-container"
+      classNamePrefix="react-select"
+      defaultValue={isMulti ? defaultDataValue : defaultDataValue?.[0]}
+      defaultOptions
+      isMulti={isMulti}
+      isDisabled={isDisabled}
+      loadOptions={loadReleaseTypeOptions}
+      placeholder={intl.formatMessage(messages.searchReleaseType)}
       onChange={(value) => {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         onChange(value as any);

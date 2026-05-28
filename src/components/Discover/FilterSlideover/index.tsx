@@ -8,6 +8,7 @@ import {
   CompanySelector,
   GenreSelector,
   KeywordSelector,
+  ReleaseTypeSelector,
   StatusSelector,
   USCertificationSelector,
   WatchProviderSelector,
@@ -45,6 +46,7 @@ const messages = defineMessages('components.Discover.FilterSlideover', {
   voteCount: 'Number of votes between {minValue} and {maxValue}',
   status: 'Status',
   certification: 'Content Rating',
+  releaseType: 'Release Type',
 });
 
 type FilterSlideoverProps = {
@@ -140,6 +142,19 @@ const FilterSlideover = ({
               defaultValue={currentFilters.studio}
               onChange={(value) => {
                 updateQueryParams('studio', value?.value.toString());
+              }}
+            />
+            <span className="text-lg font-semibold">
+              {intl.formatMessage(messages.releaseType)}
+            </span>
+            <ReleaseTypeSelector
+              defaultValue={currentFilters.releaseType}
+              isMulti
+              onChange={(value) => {
+                updateQueryParams(
+                  'releaseType',
+                  value?.map((v) => v.value).join('|')
+                );
               }}
             />
           </>

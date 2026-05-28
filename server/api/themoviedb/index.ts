@@ -95,6 +95,7 @@ interface DiscoverMovieOptions {
   certificationGte?: string;
   certificationLte?: string;
   certificationCountry?: string;
+  withReleaseType?: string;
 }
 
 interface DiscoverTvOptions {
@@ -607,6 +608,7 @@ class TheMovieDb extends ExternalAPI implements TvShowProvider {
     certificationGte,
     certificationLte,
     certificationCountry,
+    withReleaseType,
   }: DiscoverMovieOptions = {}): Promise<TmdbSearchMovieResponse> => {
     try {
       const defaultFutureDate = new Date(
@@ -659,6 +661,7 @@ class TheMovieDb extends ExternalAPI implements TvShowProvider {
           'certification.gte': certificationGte,
           'certification.lte': certificationLte,
           certification_country: certificationCountry,
+          with_release_type: withReleaseType,
         },
       });
 

@@ -87,6 +87,7 @@ const QueryFilterOptions = z.object({
   certificationLte: z.coerce.string().optional(),
   certificationCountry: z.coerce.string().optional(),
   certificationMode: z.enum(['exact', 'range']).optional(),
+  releaseType: z.coerce.string().optional(),
 });
 
 export type FilterOptions = z.infer<typeof QueryFilterOptions>;
@@ -129,6 +130,7 @@ discoverRoutes.get('/movies', async (req, res, next) => {
       certificationGte: query.certificationGte,
       certificationLte: query.certificationLte,
       certificationCountry: query.certificationCountry,
+      withReleaseType: query.releaseType,
     });
 
     const media = await Media.getRelatedMedia(
